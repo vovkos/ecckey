@@ -196,8 +196,11 @@ newLicenseFile(CmdLine* cmdLine) {
 	cry::EcKey key(cmdLine->m_curveId);
 	key.generateKey();
 
-	cry::EcPoint publicKey = key.getPublicKey();
-	cry::BigNum privateKey = key.getPrivateKey();
+	cry::BigNum privateKey;
+	privateKey.copy(key.getPrivateKey());
+
+	cry::EcPoint publicKey(key.getGroup());
+	publicKey.copy(key.getPublicKey());
 
 	sl::String buffer;
 	buffer.format(
@@ -210,9 +213,6 @@ newLicenseFile(CmdLine* cmdLine) {
 		privateKey.getHexString().sz()
 	);
 
-	privateKey.detach();
-	publicKey.detach();
-
 	file.write(buffer, buffer.getLength());
 	return 0;
 }
@@ -222,8 +222,11 @@ newLicenseKey(CmdLine* cmdLine) {
 	cry::EcKey key(cmdLine->m_curveId);
 	key.generateKey();
 
-	cry::EcPoint publicKey = key.getPublicKey();
-	cry::BigNum privateKey = key.getPrivateKey();
+	cry::BigNum privateKey;
+	privateKey.copy(key.getPrivateKey());
+
+	cry::EcPoint publicKey(key.getGroup());
+	publicKey.copy(key.getPublicKey());
 
 	printf(
 		"curve       = %s\n"
@@ -233,9 +236,6 @@ newLicenseKey(CmdLine* cmdLine) {
 		publicKey.getHexString(key.getGroup()).sz(),
 		privateKey.getHexString().sz()
 	);
-
-	privateKey.detach();
-	publicKey.detach();
 
 	if (cmdLine->m_flags & CmdLineFlag_Minimalistic)
 		return 0;
