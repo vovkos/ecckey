@@ -16,6 +16,14 @@ set DOWNLOAD_DIR_CMAKE=%DOWNLOAD_DIR:\=/%
 
 :: . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 
+:: Dependency versions
+
+set OPENSSL_VERSION=1.1.1.2100
+
+set RAGEL_DOWNLOAD_URL=https://github.com/eloraiby/ragel-windows/raw/master/ragel.exe
+
+:: . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
 :: wget
 
 echo Installing wget...
@@ -37,12 +45,23 @@ echo set(RAGEL_EXE %DOWNLOAD_DIR_CMAKE%/ragel.exe) >> paths.cmake
 
 :: OpenSSL
 
-:: choco doesn't ship arm64 builds only
+if /i "%TARGET_CPU%" == "arm64" goto :openssl_arm64
+if /i "%TARGET_CPU%" == "x86" goto :openssl_x86
 
-if /i not "%TARGET_CPU%" == "arm64" goto :openssl_install
+set OPENSSL_DIR_SUFFIX=
+set OPENSSL_DLL_SUFFIX=-1_1-x64
+goto :openssl_install
 
-:: on arm64 we use preinstalled OpenSSL 3 (libs are at lib/VC/<arch>/<crt>)
+:openssl_x86
+set OPENSSL_DIR_SUFFIX=-Win32
+set OPENSSL_DLL_SUFFIX=-1_1
+goto :openssl_install
 
+:: choco doesn't ship arm64 builds; on arm64 we use preinstalled OpenSSL 3
+:: (libs are at lib/VC/<arch>/<crt>)
+
+:openssl_arm64
+set OPENSSL_DLL_SUFFIX=-3-arm64
 set OPENSSL_ROOT_DIR=C:/Program Files/OpenSSL
 
 if /i "%CONFIGURATION%" == "Debug" (
