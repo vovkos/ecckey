@@ -320,7 +320,8 @@ verifyProductKey(
 
 	if (dueTimeIndex != -1) {
 		sl::StringRef dueTimeString = cmdLine->m_productKey.getSubString(dueTimeIndex + 1);
-		sl::Array<char> dueTimeBuffer = enc::Base32Encoding_nj::decode(dueTimeString);
+		sl::Array<char> dueTimeBuffer;
+		enc::Base32Encoding_nj::decode(&dueTimeBuffer, dueTimeString);
 		if (dueTimeBuffer.getCount() < sizeof(uint32_t)) {
 			printf("invalid product key\n");
 			return -1;
