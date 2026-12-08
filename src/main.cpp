@@ -48,7 +48,7 @@ generateEcProductKey(
 	size_t hyphenDistance = 6
 ) {
 	char buffer[256];
-	sl::Array<char> signature(rc::BufKind_Stack, buffer, sizeof(buffer));
+	sl::Array<char> signature(mem::StorageKind_Transient, buffer, sizeof(buffer));
 
 	cry::EcKey ecKey(ecKey0);
 
@@ -79,7 +79,7 @@ verifyEcProductKey(
 	const sl::StringRef& productKey
 ) {
 	char buffer[256];
-	sl::Array<char> signature(rc::BufKind_Stack, buffer, sizeof(buffer));
+	sl::Array<char> signature(mem::StorageKind_Transient, buffer, sizeof(buffer));
 
 	cry::EcKey ecKey(ecKey0);
 
@@ -374,7 +374,7 @@ newProductKey(CmdLine* cmdLine) {
 
 	if (cmdLine->m_randomLength) {
 		char buffer[256];
-		sl::Array<uchar_t> data(rc::BufKind_Stack, buffer, sizeof(buffer));
+		sl::Array<uchar_t> data(mem::StorageKind_Transient, buffer, sizeof(buffer));
 		data.setCount(cmdLine->m_randomLength);
 
 		static char base[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
